@@ -2,7 +2,9 @@
 
 UCI kredi kartı veri setiyle hazırlanmış, model değerlendirmesinden etkileşimli bir uygulamaya uzanan bir öğrenme ve portföy projesi. Amaç, bir sınıflandırma modelini yalnız doğrulukla değerlendirmek yerine temerrütleri yakalama, yanlış alarm, karar eşiği ve olasılık kalibrasyonunu birlikte incelemek.
 
-Kaynak kodu: [GitHub — banka-kredi-riski](https://github.com/ataberkbora3426/banka-kredi-riski). Uygulama henüz web'de yayımlanmamıştır; bilgisayarda çalıştırma adımları aşağıdadır.
+**[Web demosunu açın](https://ataberk-banka-kredi-riski.streamlit.app/)** — tarayıcıdan kullanmak için kurulum gerekmez.
+
+Kaynak kodu: [GitHub — banka-kredi-riski](https://github.com/ataberkbora3426/banka-kredi-riski). Bilgisayarda çalıştırma adımları aşağıdadır.
 
 **Bu uygulama tarihsel veriye dayalı bir eğitim demosudur. Canlı kredi değerlendirme sistemi değildir.**
 
