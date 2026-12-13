@@ -1,6 +1,8 @@
 # İlk çalıştırma, GitHub ve yayımlama
 
-Bu rehber, uygulamayı bilgisayarınızda çalıştırma, GitHub'da paylaşma ve Streamlit Community Cloud ile bir web adresi oluşturma adımlarını açıklar. GitHub'da kaynak kodunu paylaşmak ve uygulamayı web'de çalıştırmak ayrı adımlardır; uygulama henüz web'de yayımlanmamıştır.
+**[Web demosunu açın](https://ataberk-banka-kredi-riski.streamlit.app/)** — bilgisayarınıza kurulum yapmadan uygulamayı deneyebilirsiniz.
+
+Kaynak kodu [GitHub deposunda](https://github.com/ataberkbora3426/banka-kredi-riski) bulunur. Bu rehber, bilgisayarda çalıştırma ve kendi kopyanızı GitHub ile Streamlit Community Cloud üzerinde yayımlama adımlarını açıklar.
 
 ## 1. Dosyaları hazırlayın
 
@@ -48,10 +50,12 @@ Uygulamadaki risk tahmini, tarihsel veriyle eğitilmiş modelin çıktısıdır.
 
 Değerlendirme bölümündeki kayıtlı eşik karşılaştırması 4.800 doğrulama kaydına aittir; kaydırıcı bu tabloyu yeniden hesaplamaz. README'deki ilk test sonuçları ayrı bir model aşamasındandır. Bu iki tabloyu aynı modelin sonucu olarak sunmayın. Parasal girişler NTD birimindedir; TL tutarları doğrudan girilmemelidir.
 
-## 4. GitHub portföyünü oluşturun
+## 4. İsteğe bağlı: GitHub'da yeni bir kopya oluşturun
 
-1. [GitHub](https://github.com/) hesabınıza girin ve **New repository** seçin. İsterseniz [hesabınız için adın önceden yazıldığı oluşturma ekranını](https://github.com/new?name=banka-kredi-riski&owner=ataberkbora3426) açabilirsiniz; bu bağlantı tek başına depo oluşturmaz.
-2. İsim olarak `banka-kredi-riski` yazın.
+[Projenin GitHub deposu](https://github.com/ataberkbora3426/banka-kredi-riski) zaten hazırdır; aynı adla yeniden oluşturmanız gerekmez. Aşağıdaki adımlar, kendi hesabında yeni bir kopya oluşturmak isteyenler içindir.
+
+1. [GitHub](https://github.com/) hesabınıza girin ve **New repository** seçin.
+2. Hesabınızda kullanılmayan bir depo adı yazın; örneğin `banka-kredi-riski-demo`.
 3. Açıklama için şunu kullanabilirsiniz: `UCI kredi kartı verisiyle lojistik regresyon, eşik analizi ve Streamlit eğitim demosu.`
 4. Portföyünüz herkesçe görülsün istiyorsanız **Public** seçin; **Private** seçeneği de kullanılabilir.
 5. Paketinizde README ve `.gitignore` zaten var. Oluşturma ekranında bunları yeniden ekleme seçeneklerini boş bırakıp **Create repository** düğmesine basın.
@@ -66,7 +70,7 @@ Resmî rehberler: [Yeni depo oluşturma](https://docs.github.com/en/repositories
 ## 5. Streamlit'te web adresi oluşturun
 
 1. [Streamlit Community Cloud](https://share.streamlit.io/)'a GitHub hesabınızla giriş yapın ve deponuza erişim sağlayın.
-2. **Create app** seçin. Mevcut uygulamanızın olup olmadığı sorulursa **Yup, I have an app** seçeneğini kullanın.
+2. **Create app → Deploy from repo** seçin.
 3. Deponuzu seçin; dal olarak **main**, başlangıç dosyası olarak **app.py** girin. Deponuzda dal adı farklıysa o adı kullanın.
 4. **Advanced settings** içinden Python sürümünü **3.13** seçip **Save** ile kaydedin. Model Colab'da Python 3.13 ile oluşturulmuştur; varsayılan sürümü kontrol etmeden bırakmayın.
 5. **Deploy** ile başlatın ve kurulumun bitmesini bekleyin.
@@ -88,4 +92,4 @@ Takıldığınızda hata metnini paylaşın. Çözüm ararken model dosyasını 
 
 ## Portföyü tamamlamak için
 
-Uygulamayı yayımladıktan sonra bir ekran görüntüsünü README'ye ekleyin. Colab defterinizi de isterseniz `.ipynb` olarak ekleyebilirsiniz; paylaşmadan önce kişisel dosya yollarını ve özel bilgileri temizleyin. İlk eğitim/test ayrımı ve veri hazırlama kodunun da depoya eklenmesi, eğitimin baştan yeniden yapılabilmesini sağlayacaktır.
+Uygulamanın ekran görüntüleri README'de bulunur. Colab defterinizi de isterseniz `.ipynb` olarak ekleyebilirsiniz; paylaşmadan önce kişisel dosya yollarını ve özel bilgileri temizleyin. İlk eğitim/test ayrımı ve veri hazırlama kodunun da depoya eklenmesi, eğitimin baştan yeniden yapılabilmesini sağlayacaktır.
