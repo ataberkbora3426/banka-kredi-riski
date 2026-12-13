@@ -1,0 +1,22 @@
+# Python ortamı ve geçici dosyalar
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Yerel düzenleyici ve işletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Kişisel ayarlar ve gizli anahtarlar
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Yerel çalışma çıktıları
+*.log
+work/
