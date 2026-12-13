@@ -95,6 +95,8 @@ Windows'ta ilk iki satır yerine `py -3.13 -m venv .venv` ve `.venv\Scripts\acti
 
 İlk kez kurulum yapıyorsanız [BASLANGIC.md](BASLANGIC.md) dosyasındaki adımları izleyin. GitHub'a yükleme ve Streamlit Community Cloud üzerinde yayımlama adımları da bu rehberdedir.
 
+Bu sürüm API anahtarı veya ortam değişkeni gerektirmez. `.env.example`, gelecekteki yerel ayarlar için boş bir şablondur; gerekirse `.env` adıyla kopyalayabilirsiniz. Uygulama `.env` dosyasını otomatik okumaz. `.gitignore`, yerel `.env` dosyalarını ve `.streamlit/secrets.toml` dosyasını Git takibinin dışında bırakır; bu dosyaları web arayüzünden de yüklemeyin.
+
 ## Dosyalar
 
 | Dosya | İşlev |
@@ -103,6 +105,8 @@ Windows'ta ilk iki satır yerine `py -3.13 -m venv .venv` ve `.venv\Scripts\acti
 | `risk_core.py` | Model ve giriş işlemleri |
 | `kredi_riski_model.joblib` | Pipeline, başlangıç eşiği ve doğrulama özeti |
 | `requirements.txt` | Ortam için paket sürümleri |
+| `.env.example` | Gizli değer içermeyen yerel ayar şablonu |
+| `.gitignore` | Yerel ayarları, sanal ortamı ve geçici dosyaları Git takibinin dışında tutar |
 | `BASLANGIC.md` | Kurulum, GitHub ve yayımlama rehberi |
 | `MODEL_KARTI.md` | Modelin kapsamı, değerlendirmesi ve sınırları |
 | `model_ozeti.json` | Girdi varsayılanları, gerçek doğrulama ölçümleri ve sürümler |
