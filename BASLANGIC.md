@@ -8,7 +8,7 @@ Kaynak kodu [GitHub deposunda](https://github.com/ataberkbora3426/banka-kredi-ri
 
 1. ZIP dosyasını indirin ve çift tıklayarak açın.
 2. İçindeki `banka-kredi-riski` klasörünü kolay bulacağınız bir yere taşıyın.
-3. Klasörde `app.py`, `risk_core.py`, `requirements.txt` ve `kredi_riski_model.joblib` dosyalarının birlikte durduğunu kontrol edin.
+3. Klasörde `app.py`, `ui_components.py`, `risk_core.py`, `finance_core.py`, `finance_demo.py`, `currency_utils.py`, `currency_ui.py`, `requirements.txt` ve `kredi_riski_model.joblib` dosyalarının birlikte durduğunu kontrol edin. Alt klasörleri de paketteki gibi koruyun.
 
 `joblib` dosyası sizin Colab'dan dışa aktardığınız modeldir. Bu dosyanın adını değiştirmeyin. Model dosyaları çalıştırılabilir içerik taşıyabildiği için yalnız kendi oluşturduğunuz veya kaynağına güvendiğiniz dosyaları açın. [scikit-learn model kaydetme rehberi](https://scikit-learn.org/stable/model_persistence.html).
 
@@ -44,11 +44,35 @@ Sonraki açılışlarda kurulumu tekrarlamanız gerekmez. Aynı klasörde `.venv
 
 ## 3. Sonucu doğru okuyun
 
-Senaryo formundaki alanları doldurun ve hesaplama düğmesine basın. Sonrasında karar eşiği kaydırıcısını değiştirerek **aynı olasılık tahmininin** hangi sınıfa atanacağını inceleyin. Formdaki değerleri değiştirirseniz yeni senaryo için hesaplama düğmesine tekrar basın.
+### Risk senaryosu · NTD
+
+Arayüz masaüstü ve mobil ekranlara uyarlanır. **Risk senaryosu** sekmesinde önce **Medyan örnek** düğmesine basın: form dolarken örneğin gerçek modelle hesaplanan sonucu tahmin panelinde görünür. Ardından **İki ay gecikme** düğmesini deneyin. Bu ikinci örnek, aynı başlangıç girdilerinden yalnız Eylül ve Ağustos ödeme durumlarını 2 ay gecikme koduna değiştirir. İki örnek de sentetiktir; gerçek bir kişiyi temsil etmez ve aradaki model çıktısı farkı bir neden-sonuç kanıtı değildir.
+
+Kendi sentetik senaryonuz için formdaki alanları değiştirip **Riski hesapla** düğmesine basın. Sonrasında karar eşiği kaydırıcısını değiştirerek **aynı olasılık tahmininin** hangi sınıfa atanacağını inceleyin. Formdaki değerleri değiştirirseniz yeni senaryo için hesaplama düğmesine tekrar basın. Panel, son hesaplanan senaryoya aittir. **Senaryo sonucunu indir · CSV** ile bu girdileri, olasılığı, seçili eşiği ve sınıfı indirebilirsiniz.
 
 Uygulamadaki risk tahmini, tarihsel veriyle eğitilmiş modelin çıktısıdır. Eşik **0,20** iken olasılık tahmini bu değere eşit veya daha yüksekse kayıt sınıf 1 olarak işaretlenir. Eşik düştüğünde daha çok kayıt işaretlenebilir; yanlış alarm da artabilir.
 
-Değerlendirme bölümündeki kayıtlı eşik karşılaştırması 4.800 doğrulama kaydına aittir; kaydırıcı bu tabloyu yeniden hesaplamaz. README'deki ilk test sonuçları ayrı bir model aşamasındandır. Bu iki tabloyu aynı modelin sonucu olarak sunmayın. Parasal girişler NTD birimindedir; TL tutarları doğrudan girilmemelidir.
+Değerlendirme bölümündeki kaçan temerrüt / yanlış alarm grafiği ve kayıtlı eşik tablosu, aynı 4.800 doğrulama kaydında ölçülmüş dört eşiğe aittir; kaydırıcı bu sonuçları yeniden hesaplamaz. README'deki ilk test sonuçları ayrı bir model aşamasındandır. Bu iki tabloyu aynı modelin sonucu olarak sunmayın. Risk senaryosundaki parasal girişler NTD birimindedir; TL tutarları doğrudan girilmemelidir.
+
+### Bütçe ve borç takibi · TL kayıtlar, sekiz rapor birimi
+
+Bu sekme kredi riski modelinden ayrı bir planlama demosudur. Her ziyaretçinin oturumunda örnek gelir, giderler ve borçlar açılır; uygulamada kullanıcı girişi, ortak kayıt veya kalıcı veritabanı bulunmaz.
+
+1. **Plan yılı** ve **Bütçe ayı** seçin. Her yıl ve ayın gelir/gider profili oturumda ayrı tutulur; bir ayı düzenlemek diğer ayları değiştirmez. Yeni aylar aynı sentetik başlangıç değerleriyle açılır. **Ocak–Aralık** grafiği ve yıllık bütçe tablosu seçili yılın 12 ayını gösterir.
+2. Seçili ayın bütçe formunda gelir, fatura ve diğer giderleri **TL olarak** değiştirip **Bütçeyi güncelle** düğmesine basın. Taksitleri giderlere tekrar eklemeyin; uygulama seçili ayın bütün planlı taksitlerini ayrıca düşer.
+3. İsterseniz yeni bir örnek borç adı, başlangıç tarihi, ilk vade, taksit sayısı ve sabit **TL** tutarı girin. Son vade otomatik hesaplanır.
+4. **Taksit takvimi ve ödeme durumu** tablosundaki **Ödendi** kutularını değiştirin. Kalan plan ve aylık özetler güncellenir. Bu işaretler banka ödemesini doğrulamaz; son vadenin geçmesi de borcu kapatmaz. Bütün taksitler ödendi işaretlenince borç **Kapandı** görünür.
+5. Seçili ay içindeki **Vade değerlendirme tarihi** ile vade durumunu inceleyin. **Taksit takvimini CSV indir** veya **Yıllık bütçe planını CSV indir** ile planın o anki görünümünü alın; **Örnek senaryoyu sıfırla** ile örnek verilere dönün.
+
+Aylık bütçe farkı = gelir − faturalar − diğer sabit giderler − yaşam giderleri − o ayın bütün planlı taksitleri. Bir taksiti ödendi işaretlemek bu farkı artırmaz. Önceki aylardan geciken tutarlar ayrıca gösterilir; bu bir banka hesabı bakiyesi değildir. Kalan plan, ödenmemiş taksitlerin toplamıdır; anapara ve faiz dökümü değildir.
+
+**Rapor para birimi** alanından **TRY, USD, EUR, GBP, CHF, CAD, AUD veya JPY** seçebilirsiniz. Bunlar sırasıyla Türk lirası, ABD doları, Euro, İngiliz sterlini, İsviçre frangı, Kanada doları, Avustralya doları ve Japon yenidir.
+
+Yabancı para görünümünde **TCMB referansı** seçilirse kamuya açık günlük verinin seçili para birimine ait döviz satış kuru, kaynağı ve yayın tarihi gösterilir. `ForexSelling` değeri `Unit` alanına bölünür; gösterilen kur **1 birim yabancı para kaç TL?** sorusunun karşılığıdır. Bu anlık işlem kuru değildir. Kur alınamazsa veya kendi karşılaştırmanızı yapmak isterseniz **Kendi senaryo kurum** seçeneğinden seçili para biriminin bir birimi için TL karşılığını girin. Bu değer sizin varsayımınızdır; canlı kur diye sunulmaz. Kur girmeden yabancı para raporu gösterilmez; isterseniz TL'ye dönün.
+
+**Başka rapor birimi seçiliyken de bütçe ve borç girişlerini TL olarak yapın.** Kayıtlar TL kalır; yalnız rapor tutarları seçilen kura bölünerek dönüştürülür. Aynı tek kur bütün yıl ve aylara uygulanır; her ayın tarihsel kuruyla hesap yapılmaz. Taksit ve yıllık bütçe CSV'lerinde rapor birimi ve dönüşüm kuru bulunur. Döviz alım/satımı veya piyasa işlemi yapılmaz. Kur kaynağı: [TCMB günlük XML](https://www.tcmb.gov.tr/kurlar/today.xml).
+
+Bu bölümdeki tutarlar risk modeline aktarılmaz; modelin tarihsel NTD girdileri aynı kalır. Faiz, erken kapama veya kredi uygunluğu hesaplanmaz. Veriler yalnız oturumda tutulur ve oturum sona erdiğinde kaybolabilir. İndirilen CSV uygulamaya geri yüklenmez; kalıcı kayıt gerekiyorsa bu sürüm bunu sağlamaz.
 
 ## 4. İsteğe bağlı: GitHub'da yeni bir kopya oluşturun
 

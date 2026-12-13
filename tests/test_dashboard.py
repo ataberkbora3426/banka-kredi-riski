@@ -59,20 +59,31 @@ class DashboardInteractionTests(unittest.TestCase):
     def test_threshold_changes_class_without_changing_probability_or_validation(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         self.assertFalse(list(app.exception))
-        self.assertEqual(len(app.number_input), 13)
-        self.assertEqual(len(app.selectbox), 6)
+        ml_number_keys = {
+            "limit_bal", *(f"bill_{i}" for i in range(1, 7)),
+            *(f"payment_{i}" for i in range(1, 7)),
+        }
+        ml_status_keys = {f"status_{i}" for i in range(1, 7)}
+        self.assertEqual(
+            {widget.key for widget in app.number_input if widget.key in ml_number_keys},
+            ml_number_keys,
+        )
+        self.assertEqual(
+            {widget.key for widget in app.selectbox if widget.key in ml_status_keys},
+            ml_status_keys,
+        )
 
         def saved_table():
             return next(d.value for d in app.dataframe if "FN · Kaçan temerrüt" in d.value.columns)
 
         original_table = saved_table().copy()
-        app.button[0].click().run()
+        app.button(key="calculate_risk").click().run()
         self.assertFalse(list(app.exception))
         metrics = {m.label: m.value for m in app.metric}
         probability = metrics["Tahmini temerrüt olasılığı"]
         self.assertEqual(metrics["Model sınıfı"], "0")
 
-        app.slider[0].set_value(0.05).run()
+        app.slider(key="risk_threshold").set_value(0.05).run()
         self.assertFalse(list(app.exception))
         metrics = {m.label: m.value for m in app.metric}
         self.assertEqual(metrics["Tahmini temerrüt olasılığı"], probability)
@@ -82,10 +93,63 @@ class DashboardInteractionTests(unittest.TestCase):
     def test_negative_bill_scenario_can_be_submitted(self):
         app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
         app.number_input(key="bill_1").set_value(-1000.0)
-        app.button[0].click().run()
+        app.button(key="calculate_risk").click().run()
         self.assertFalse(list(app.exception))
         self.assertFalse(list(app.error))
         self.assertTrue(any(m.label == "Tahmini temerrüt olasılığı" for m in app.metric))
+
+    def test_synthetic_presets_replace_result_and_fill_the_same_inputs(self):
+        bundle = load_bundle(ROOT / "kredi_riski_model.joblib")
+        features = get_active_features(bundle)
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+
+        def checked_result():
+            self.assertFalse(list(app.exception))
+            self.assertFalse(list(app.error))
+            result = app.session_state["last_scenario"]
+            values = dict(result["values"])
+            self.assertEqual(set(values), set(features))
+            self.assertTrue(str(result["source"]).strip())
+            self.assertAlmostEqual(
+                result["probability"], predict_risk(bundle, values), places=12
+            )
+            limit_widget = next(
+                widget for widget in app.number_input
+                if widget.label.startswith("Kredi limiti")
+            )
+            self.assertEqual(limit_widget.value, values["LIMIT_BAL"])
+            for i, pay_column in enumerate(
+                ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"], start=1
+            ):
+                self.assertEqual(app.number_input(key=f"bill_{i}").value, values[f"BILL_AMT{i}"])
+                self.assertEqual(app.number_input(key=f"payment_{i}").value, values[f"PAY_AMT{i}"])
+                self.assertEqual(app.selectbox(key=f"status_{i}").value, values[pay_column])
+            metrics = {metric.label: metric.value for metric in app.metric}
+            self.assertEqual(
+                metrics["Tahmini temerrüt olasılığı"],
+                f"%{100 * result['probability']:.1f}",
+            )
+            return {"values": values, "probability": result["probability"], "source": result["source"]}
+
+        app.button(key="preset_median").click().run()
+        median = checked_result()
+        self.assertAlmostEqual(median["probability"], 0.10924708677662498, places=10)
+
+        app.button(key="preset_delay").click().run()
+        delayed = checked_result()
+        changed_columns = {
+            column for column in features
+            if delayed["values"][column] != median["values"][column]
+        }
+        self.assertEqual(changed_columns, {"PAY_0", "PAY_2"})
+        self.assertEqual(delayed["values"]["PAY_0"], 2)
+        self.assertEqual(delayed["values"]["PAY_2"], 2)
+        self.assertNotEqual(delayed["source"], median["source"])
+
+        # Önceki örneğin sonucu ve girdileri medyan senaryoya birlikte dönmeli.
+        app.button(key="preset_median").click().run()
+        restored = checked_result()
+        self.assertEqual(restored, median)
 
 
 if __name__ == "__main__":
